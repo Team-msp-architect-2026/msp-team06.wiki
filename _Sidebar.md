@@ -70,7 +70,7 @@ app · pipeline · monitoring 네임스페이스
  
 [[모니터링-로깅]]
  
-Prometheus · Grafana · Loki · Alertmanager
+Managed Prometheus · Managed Grafana (AMP/AMG)
  
 [[CI-CD-파이프라인]]
  
