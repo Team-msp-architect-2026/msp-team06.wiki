@@ -1,2 +1,3 @@
-Welcome to the msp-team06 wiki!
+공공데이터·지도·뉴스·개발계획을 결합한 설명형 부동산 정보 플랫폼 **HomeLens AI**의 개발 문서 위키입니다.
+
 
