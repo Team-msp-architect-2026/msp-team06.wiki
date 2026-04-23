@@ -30,20 +30,20 @@
  
 [[AWS-VPC-네트워크]]
  
-VPC · Public subnet · Private app subnet · Private data subnet · VPC Endpoints
+VPC · 서브넷 · ALB · NAT · Bastion
  
 [[EKS-클러스터]]
  
-namespace: app · namespace: pipeline · namespace: monitoring · namespace: kube-system
+app · pipeline · monitoring · kube-system
  
 [[모니터링-로깅]]
  
-Prometheus · Grafana · Alertmanager · Loki · Promtail
+Prometheus · Grafana · Loki · Alertmanager
  
 [[CI-CD-파이프라인]]
  
-GitHub Actions · 빌드 · 테스트 · 환경별 배포
+GitHub Actions · 빌드 · 테스트 · 배포
  
 [[외부-API-연동]]
  
-국토부 · 카카오맵 · 소상공인진흥공단 · 네이버 뉴스 · 행정안전부
+국토부 · 카카오맵 · 소상공인 · 네이버
