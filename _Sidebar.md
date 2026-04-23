@@ -1,4 +1,4 @@
-## 🏠HomeLens WIKI
+## 🏠HomeLens WiKi
 
 ## 🏠 Home
 
