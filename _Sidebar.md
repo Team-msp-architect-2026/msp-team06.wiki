@@ -32,17 +32,25 @@
  
 VPC · 서브넷 · ALB · NAT · Bastion
  
+---
+
 [[EKS-클러스터]]
  
 app · pipeline · monitoring · kube-system
+
+---
  
 [[모니터링-로깅]]
  
 Prometheus · Grafana · Loki · Alertmanager
+
+---
  
 [[CI-CD-파이프라인]]
  
 GitHub Actions · 빌드 · 테스트 · 배포
+
+---
  
 [[외부-API-연동]]
  
