@@ -1,4 +1,4 @@
-## 🏠 HomeLens Wiki
+## 🏠 HomeLens AI Wiki
 
 ---
 
