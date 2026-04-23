@@ -1,3 +1,5 @@
+## 🏠HomeLens AI
+
 ## 🏠 Home
 
 위키 안내(Index) · 프로젝트 개요 · 팀 구성
