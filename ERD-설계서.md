@@ -18,20 +18,20 @@
 | | `issues` | 뉴스·정책·개발계획 통합 이슈 타임라인 |
 | **가격 분석** | `price_snapshots` | 지역별 최신 가격 현황 스냅샷 |
 | | `price_trends` | 월별 가격 추이 (차트용) |
-| | `price_stats` ★ | 기간별 최저·평균·최고 가격 및 거래량 통계 |
+| | `price_stats`  | 기간별 최저·평균·최고 가격 및 거래량 통계 |
 | **상권 분석** | `commercial_analysis` | 상권 분석 결과 캐시 |
 | | `commercial_top_categories` | 업종별 점포 수 및 경쟁도 |
 | | `competitors` | 반경 내 경쟁 점포 목록 |
-| | `commercial_density` ★ | 상권 밀집도 히트맵 좌표 데이터 |
-| **종합 요약·판단** | `analysis_summaries` ★ | 모드별 종합 점수 및 요약 캐시 |
-| | `analysis_decisions` ★ | 최종 추천/중립/주의 판단 결과 캐시 |
-| **지도 시각화** | `map_markers` ★ | 지도 마커 위치 및 가격 수준 캐시 |
+| | `commercial_density`  | 상권 밀집도 히트맵 좌표 데이터 |
+| **종합 요약·판단** | `analysis_summaries`  | 모드별 종합 점수 및 요약 캐시 |
+| | `analysis_decisions` | 최종 추천/중립/주의 판단 결과 캐시 |
+| **지도 시각화** | `map_markers`  | 지도 마커 위치 및 가격 수준 캐시 |
 | **AI 리포트** | `reports` | AI 리포트 비동기 생성 및 상태 관리 |
 | | `report_items` | 강점/약점/추천/주의 등 배열 항목 |
 | | `report_sections` | 리포트 세부 섹션 |
 | **AI 질의응답** | `conversations` | 대화 세션 관리 |
 | | `chat_messages` | 질문/답변 메시지 저장 |
-| | `chat_suggested_questions` ★ | AI 생성 맞춤형 후속 질문 (최대 3개) |
+| | `chat_suggested_questions`  | AI 생성 맞춤형 후속 질문 (최대 3개) |
 | | `chat_related_terms` | 답변 내 연관 부동산 용어 |
 | **용어 사전** | `glossary` | 부동산 용어 정의·설명·예시 |
  
