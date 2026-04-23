@@ -26,35 +26,55 @@
 ## 🖥️ 화면 명세서
 [[화면-명세서]]
  
-메인 화면 · 대시보드 · 상세 분석 · 공통 UI
+메인 화면 · 검색 결과 · 모드 선택 · 뉴스 허브
  
 ---
  
-## ☁️ 인프라
+## 📱 프론트엔드
+[[프론트엔드]]
+ 
+React Native · 지도 · 차트 · 상태관리 · 애니메이션
+ 
+---
+ 
+## ⚙️ 백엔드
+[[백엔드]]
+ 
+FastAPI · Pydantic · SQLAlchemy · AI Worker
+ 
+---
+ 
+## 🗄️ 데이터 저장
+[[데이터-저장]]
+ 
+RDS PostgreSQL · ElastiCache Redis · OpenSearch · S3
+ 
+---
+ 
+## 🔄 데이터 파이프라인
+[[데이터-파이프라인]]
+ 
+EventBridge · Step Functions · MSK · Lambda · KEDA
+ 
+---
+ 
+## ☁️ 인프라 · 운영
  
 [[AWS-VPC-네트워크]]
  
 VPC · 서브넷 · ALB · NAT · Bastion
  
----
-
 [[EKS-클러스터]]
  
-app · pipeline · monitoring · kube-system
-
----
+app · pipeline · monitoring 네임스페이스
  
 [[모니터링-로깅]]
  
 Prometheus · Grafana · Loki · Alertmanager
-
----
  
 [[CI-CD-파이프라인]]
  
 GitHub Actions · 빌드 · 테스트 · 배포
-
----
  
 [[외부-API-연동]]
  
