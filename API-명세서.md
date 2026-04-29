@@ -241,12 +241,3 @@ Response: `summary` · `sections[]`(`price_trend`\|`life_env`\|`local_issues`\|`
 | 카카오맵 API | `/places/search` `/map/markers` |
 | 네이버 뉴스 API | `/news/highlights` `/analysis/issues` |
  
----
- 
-## 변경 이력
- 
-| 버전 | 날짜 | 내용 |
-|------|------|------|
-| v1.0 | 2026-04-22 | 최초 작성 |
-| v2.0 | 2026-04-23 | API 경로 오류 수정. 신규 엔드포인트 추가 |
-| v4.0 | 2026-04-27 | MVP 1순위 전용 재편. `POST /reports` 파라미터 간소화. `/analysis/issues` type에서 `development` 제외 |
