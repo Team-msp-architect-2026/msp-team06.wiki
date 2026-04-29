@@ -341,12 +341,3 @@ MVP 1순위에서 제외된 테이블 목록. 기능 확장 시 순차 도입 �
 | 정책/개발계획 | `policies`, `policy_regions`, `developments` |
 | 리포트 모드별 항목 | `report_items` (strengths / weaknesses 등) |
  
----
- 
-## 6. 변경 이력
- 
-| 버전 | 날짜 | 내용 |
-|------|------|------|
-| v1.0 | 2026-04-22 | 최초 작성 |
-| v2.0 | 2026-04-23 | `price_stats`, `map_markers`, `commercial_density` 등 6개 테이블 추가 |
-| v4.0 | 2026-04-27 | MVP 1순위 기준 재편. 상권분석·종합판단·AI질의응답·용어사전·정책 관련 테이블 제외. `price_stats.period` 1m/3m/1y로 확장. `issues.type`에서 `development` 제외 |
