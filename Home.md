@@ -86,11 +86,11 @@
  
 | 영역 | 주요 기술 |
 |---|---|
-| **프론트엔드** | React Native · React Native WebView · Victory Native · TanStack Query · Zustand |
-| **백엔드** | FastAPI · Pydantic v2 · SQLAlchemy 2.x · LangChain · Amazon Bedrock |
-| **데이터 저장** | Amazon RDS PostgreSQL + PostGIS · ElastiCache(Redis) · S3 |
-| **데이터 파이프라인** | EventBridge · Step Functions · Lambda · SQS · Celery · KEDA · HPA|
-| **인프라 / 운영** | Amazon EKS · Terraform · GitHub Actions · WAF + CloudFront · Prometheus + Grafana |
+| **프론트엔드** | React Native · React Native WebView · React Native Reanimated · Victory Native · TanStack Query · Zustand |
+| **백엔드** | FastAPI · Pydantic v2 · SQLAlchemy 2.x · LangChain · Amazon Bedrock · GeoAlchemy2|
+| **데이터 저장** | Amazon RDS PostgreSQL + PostGIS · Amazon ElastiCache(Redis) · Amazon S3 |
+| **데이터 파이프라인** | Amazon EventBridge · AWS Step Functions · AWS Lambda · Amazon SQS · Celery · KEDA · HPA|
+| **인프라 / 운영** | Amazon EKS · ALB Ingress Controller · IRSA · Terraform · GitHub Actions · Amazon ECR · Helm · AWS WAF + CloudFront · Managed Prometheus + Grafana · Secrets Manager + Route 53 · AWS X-Ray|
  
 > 상세 내용 → **[⚙️ 기술 스택](기술-스택)** 페이지 참고
  
