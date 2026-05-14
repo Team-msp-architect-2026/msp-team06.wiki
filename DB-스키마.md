@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>데이터 파이프라인 &amp; DB 스키마</h1>
 <blockquote>
-<p>HomeLens AI — 데이터 파이프라인 및 DB 스키마 설계 문서<br>
+<p>HomeLens AI — DB 스키마 설계 문서<br>
 담당: 데이터 파이프라인 / 데이터 저장<br>
 기준 브랜치: <code>feature/data-pipeline</code></p>
 </blockquote>
