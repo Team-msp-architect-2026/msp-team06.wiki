@@ -6,18 +6,7 @@
 담당: 데이터 파이프라인 / 데이터 저장<br>
 기준 브랜치: <code>feature/data-pipeline</code></p>
 </blockquote>
-<hr>
-<h2>목차</h2>
-<ol>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#1-db-%EC%8A%A4%ED%82%A4%EB%A7%88">DB 스키마</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#2-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%A1%B0">데이터 파이프라인 구조</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#3-lambda-%ED%95%A8%EC%88%98-%EC%83%81%EC%84%B8">Lambda 함수 상세</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#4-step-functions-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0">Step Functions 워크플로우</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#5-%EC%99%B8%EB%B6%80-api-%EC%97%B0%EB%8F%99">외부 API 연동</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#6-secrets-manager-%ED%82%A4-%EA%B2%BD%EB%A1%9C">Secrets Manager 키 경로</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#7-terraform-%EB%AA%A8%EB%93%88-%EA%B5%AC%EC%84%B1">Terraform 모듈 구성</a></li>
-<li><a href="https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#8-%EB%A1%9C%EC%BB%AC-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95">로컬 개발 환경 설정</a></li>
-</ol>
+
 <hr>
 <h2>1. DB 스키마</h2>
 <h3>1-1. 개요</h3>
@@ -109,19 +98,6 @@ psql -U homelens_app -d homelens_dev -h localhost
 > HomeLens AI — 데이터 파이프라인 및 DB 스키마 설계 문서  
 > 담당: 데이터 파이프라인 / 데이터 저장  
 > 기준 브랜치: `feature/data-pipeline`
-
----
-
-## 목차
-
-1. [[DB 스키마](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#1-db-%EC%8A%A4%ED%82%A4%EB%A7%88)](#1-db-스키마)
-2. [[데이터 파이프라인 구조](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#2-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%A1%B0)](#2-데이터-파이프라인-구조)
-3. [[Lambda 함수 상세](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#3-lambda-%ED%95%A8%EC%88%98-%EC%83%81%EC%84%B8)](#3-lambda-함수-상세)
-4. [[Step Functions 워크플로우](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#4-step-functions-%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0)](#4-step-functions-워크플로우)
-5. [[외부 API 연동](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#5-%EC%99%B8%EB%B6%80-api-%EC%97%B0%EB%8F%99)](#5-외부-api-연동)
-6. [[Secrets Manager 키 경로](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#6-secrets-manager-%ED%82%A4-%EA%B2%BD%EB%A1%9C)](#6-secrets-manager-키-경로)
-7. [[Terraform 모듈 구성](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#7-terraform-%EB%AA%A8%EB%93%88-%EA%B5%AC%EC%84%B1)](#7-terraform-모듈-구성)
-8. [[로컬 개발 환경 설정](https://claude.ai/chat/5aa169d4-2987-4607-a757-1f6b268f32db#8-%EB%A1%9C%EC%BB%AC-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95)](#8-로컬-개발-환경-설정)
 
 ---
 
