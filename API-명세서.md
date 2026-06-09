@@ -1,243 +1,482 @@
-# 📡 API 명세서
- 
-공공데이터·지도·뉴스를 결합한 AI 부동산 정보 플랫폼 **HomeLens AI**의 API 명세 문서입니다.  
-화면 구성은 [화면 명세서](화면-명세서) · 데이터 구조는 [ERD 설계서](ERD-설계서) 참고
- 
-> **버전:** v4.0 · **Base URL:** `https://api.homelens.ai/api/v1`  
-> **인증:** 모든 요청 헤더에 `X-API-KEY: {발급키}` 필수  
-> **Rate Limit:** 분당 5회 / 일 20회
- 
+# HomeLens AI — API 명세서
+
+| 항목 | 내용 |
+|------|------|
+| **최종 수정일** | 2026-06-09 |
+| **Base URL** | `https://api.homelens.ai/api/v1` |
+| **인증 방식** | API Key (`X-API-KEY` 헤더) |
+| **Rate Limit** | 분당 5회 / 일 20회 |
+
 ---
- 
-## 공통 응답 구조
- 
+
+## 목차
+
+1. [개요](#1-개요)
+2. [지역 검색](#2-지역-검색)
+3. [뉴스](#3-뉴스)
+4. [지도](#4-지도)
+5. [가격 분석](#5-가격-분석)
+6. [이슈](#6-이슈)
+7. [리포트](#7-리포트)
+8. [에러 코드](#8-에러-코드)
+9. [외부 API 매핑](#9-외부-api-매핑)
+10. [변경 이력](#10-변경-이력)
+
+---
+
+## 1. 개요
+
+HomeLens AI API는 부동산 분석 서비스를 위한 RESTful API입니다. 모든 요청에는 `X-API-KEY` 헤더가 필요하며, 응답은 JSON 형식입니다.
+
+### 공통 응답 형식
+
 ```json
-{ "success": true, "data": { }, "error": null, "meta": { "cursor": "", "hasNext": true } }
+{
+  "success": true,
+  "data": { ... },
+  "error": null
+}
 ```
- 
+
+### 공통 에러 응답 형식
+
+```json
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "에러 메시지"
+  }
+}
+```
+
 ---
- 
-## API 목록
- 
-| Method | 엔드포인트 | 설명 | 기능 |
-|--------|-----------|------|------|
-| `GET` | `/regions/search` | 지역 검색 (자동완성) | FR-01 |
-| `GET` | `/places/search` | 장소 검색 (아파트/단지) | FR-01, FR-04 |
-| `GET` | `/news/highlights` | 부동산 뉴스 하이라이트 | FR-09 |
-| `GET` | `/map/price-layer` | 지도 가격 레이어 | FR-08 |
-| `GET` | `/regions/{regionId}` | 지역 기본 정보 | - |
-| `GET` | `/locations/{locationId}` | 단지·건물 위치 정보 | FR-02 |
-| `GET` | `/analysis/price` | 가격 현황 (최신) | FR-02, FR-05 |
-| `GET` | `/analysis/price/trend` | 월별 가격 추이 | FR-05 |
-| `GET` | `/analysis/price/stats` | 기간별 가격 통계 | FR-05 |
-| `GET` | `/analysis/issues` | 이슈/뉴스 분석 | FR-06 |
-| `GET` | `/map/markers` | 지도 마커 | FR-03, FR-04 |
-| `POST` | `/reports` | AI 리포트 생성 요청 | FR-07 |
-| `GET` | `/reports/{reportId}/status` | 생성 상태 조회 (Polling) | FR-07 |
-| `GET` | `/reports/{reportId}` | 리포트 결과 조회 | FR-07 |
- 
----
- 
-## API 상세
- 
+
+## 2. 지역 검색
+
 ### GET /regions/search
-지역 자동완성. `q` 최소 1자 입력 시 최대 10건 반환.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `q` | ✅ | 검색 키워드. 예: `아현동`, `마포래미안` |
-| `limit` | - | 최대 건수 (기본 10, 최대 20) |
-| `cursor` | - | 페이지네이션 커서 |
- 
-반환: `regionId` · `name` · `fullAddress` · `propertyType` · `lat` · `lng`
- 
----
- 
-### GET /places/search
-아파트·단지 장소 검색. 주변 인프라 검색(FR-04)에도 동일 엔드포인트 활용.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `q` | ✅ | 검색 키워드 |
-| `type` | - | `apartment` \| `all` (기본 `all`) |
-| `lat` / `lng` | - | 현재 위치 (근처 우선 정렬) |
-| `limit` | - | 최대 건수 (기본 10, 최대 20) |
- 
-반환: `placeId` · `regionId` · `name` · `address` · `propertyType` · `lat` · `lng`
- 
----
- 
-### GET /news/highlights
-메인화면 뉴스 카드. 네이버 뉴스 수집 후 AI 요약.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `limit` | - | 기본 10, 최대 20 |
-| `category` | - | `all` \| `policy` \| `market` \| `development` \| `law` |
-| `cursor` | - | 페이지네이션 커서 |
- 
-반환: `newsId` · `title` · `summary` · `source` · `url` · `publishedAt` · `category`
- 
-> ⚠️ 기사 원문 미전재. 제목·AI 요약·원문 링크만 제공
- 
----
- 
-### GET /map/price-layer
-메인 지도 탭 버튼 색상 레이어 데이터.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `regionId` | ✅ | 서비스 내부 지역 ID |
-| `type` | - | `sale_count` \| `jeonse_ratio` \| `monthly_burden` (기본 `sale_count`) |
- 
-반환: `zones[].zoneId` · `lat` · `lng` · `value` · `priceGrade`(1~5) · `dataBaseDate`
- 
----
- 
-### GET /regions/{regionId}
-지역 메타 정보 조회.
- 
-반환: `regionId` · `name` · `fullAddress` · `legalDongCode` · `lat` · `lng` · `propertyType` · `sourceType`
- 
----
- 
-### GET /locations/{locationId}
-단지·건물 위치 정보. 검색결과 화면 한 줄 설명 데이터 소스.
- 
-반환: `locationId` · `name` · `address` · `lat` · `lng` · `floors` · `buildYear` · `totalHouseholds`
- 
----
- 
-### GET /analysis/price
-가격 현황 최신 스냅샷. 검색결과 가격표 + 가격분석 탭.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `regionId` | ✅ | 서비스 내부 지역 ID |
-| `dealType` | - | `sale` \| `jeonse` \| `monthly` \| `all` (기본 `all`) |
- 
-반환: `avgSalePrice` · `avgJeonsePrice` · `avgMonthlyRent` · `avgMonthlyDeposit` · `jeonseRatio` · `recentTradeCount` · `priceStabilityGrade` · `priceLevel` · `dataBaseDate`
- 
----
- 
-### GET /analysis/price/trend
-가격 분석 탭 꺾은선 차트 데이터.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `regionId` | ✅ | 서비스 내부 지역 ID |
-| `period` | - | `1m` \| `3m` \| `1y` (기본 `1y`) |
-| `dealType` | - | `sale` \| `jeonse` \| `monthly` \| `all` |
- 
-반환: `trend[].month` · `avgPrice` · `tradeCount` · `changeRate1m` · `changeRate3m` · `changeRate1y` · `dataBaseDate`
- 
----
- 
-### GET /analysis/price/stats
-가격 분석 탭 최저·평균·최고 통계 카드.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `regionId` | ✅ | 서비스 내부 지역 ID |
-| `dealType` | - | `sale` \| `jeonse` \| `monthly` \| `all` |
-| `period` | - | `1m` \| `3m` \| `1y` (기본 `1m`) |
- 
-반환: `minPrice` · `avgPrice` · `maxPrice` · `totalTradeCount` · `recentTradeCount` · `tradeSignal`(`active` \| `normal` \| `low`) · `dataBaseDate`
- 
----
- 
-### GET /analysis/issues
-이슈 분석 탭. 시간 역순 목록, 무한 스크롤.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `regionId` | ✅ | 서비스 내부 지역 ID |
-| `limit` | - | 기본 20 |
-| `cursor` | - | 페이지네이션 커서 |
- 
-반환: `items[].issueId` · `type`(`news`\|`policy`\|`traffic`) · `title` · `summary` · `impactType`(`positive`\|`negative`\|`neutral`) · `publishedAt` · `url`
- 
----
- 
-### GET /map/markers
-지도 아파트 마커 + 주변 인프라 마커.
- 
-| 파라미터 | 필수 | 설명 |
-|---------|------|------|
-| `regionId` | ✅ | 서비스 내부 지역 ID |
-| `type` | - | `apartment` \| `infra` \| `all` (기본 `all`) |
-| `infraRadius` | - | 인프라 검색 반경 미터 (기본 `1000`) |
- 
-반환: `markers[].markerId` · `name` · `lat` · `lng` · `markerType` · `avgPrice`(apartment) · `distanceM`(infra)
- 
-| `markerType` | 색상 |
-|-------------|------|
-| `apartment` | 기본 |
-| `subway` | 🔵 파랑 |
-| `school` | 🟢 초록 |
-| `mart` | 🟠 주황 |
-| `hospital` | 🔴 빨강 |
- 
----
- 
-### AI 리포트 API (FR-07)
- 
-비동기 생성. **스트리밍 미지원.** Polling 권장 간격 2~3초.
- 
-```mermaid
-sequenceDiagram
-    participant 앱
-    participant 서버
-    앱->>서버: POST /reports { regionId }
-    서버-->>앱: reportId, status: pending
-    loop Polling 2~3초
-        앱->>서버: GET /reports/{reportId}/status
-    end
-    서버-->>앱: status: completed
-    앱->>서버: GET /reports/{reportId}
-    서버-->>앱: 리포트 전체 내용
+
+지역명 또는 아파트명으로 자동완성 검색합니다. 동(洞) 단위 검색 시 해당 동의 아파트 목록도 함께 반환합니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `q` | String | ✅ | 검색 키워드 (최소 1자). 예: 마포래미안, 아현동 |
+| `limit` | Integer | ❌ | 최대 결과 수 (기본값: 10, 최대: 20) |
+
+**Response**
+
+배열로 반환됩니다.
+
+```json
+[
+  {
+    "regionId": "String",
+    "name": "String",
+    "fullAddress": "String",
+    "propertyType": "complex | area",
+    "lat": 0.0,
+    "lng": 0.0,
+    "aptSeq": "String | null"
+  }
+]
 ```
- 
-**POST /reports**  
-Request: `{ "regionId": "..." }`  
-Response: `reportId` · `status`(`pending`\|`cached`) · `estimatedSeconds`
- 
-> ⚠️ 동일 `regionId + dataBaseDate` 리포트 존재 시 `409` 반환 → 캐시 `reportId`로 바로 결과 조회
- 
-**GET /reports/{reportId}/status**  
-Response: `status`(`pending`\|`processing`\|`completed`\|`failed`) · `progressPct` · `failReason`
- 
-**GET /reports/{reportId}**  
-Response: `summary` · `sections[]`(`price_trend`\|`life_env`\|`local_issues`\|`overall`) · `disclaimer` · `dataBaseDate`
- 
-> ⚠️ `disclaimer` 화면 하단 **필수 표시**
- 
+
+| 필드 | 설명 |
+|------|------|
+| `regionId` | 아파트: `KAKAO_{id}`, 동 단위: `KAKAO_DONG_{x}_{y}` |
+| `propertyType` | `complex` (아파트 단지) 또는 `area` (행정동) |
+| `aptSeq` | 국토부 아파트 코드. 미매칭 시 `null` |
+
 ---
- 
-## 에러 코드
- 
-| Status | errorCode | 설명 |
-|--------|-----------|------|
-| 400 | `INVALID_PARAMETER` | 파라미터 누락 또는 형식 오류 |
-| 401 | `INVALID_API_KEY` | API Key 없거나 유효하지 않음 |
-| 404 | `RESOURCE_NOT_FOUND` | 요청한 지역/리소스 없음 |
-| 409 | `REPORT_ALREADY_EXISTS` | 동일 조건 리포트 존재 → 캐시 재사용 |
-| 422 | `UNSUPPORTED_REGION` | 서울 외 지역 요청 |
-| 429 | `RATE_LIMIT_EXCEEDED` | 호출 한도 초과 |
-| 500 | `INTERNAL_ERROR` | 서버 내부 오류 |
-| 503 | `EXTERNAL_API_ERROR` | 외부 공공 API 연결 실패 |
- 
+
+## 3. 뉴스
+
+### GET /news/highlights
+
+최신 부동산 관련 뉴스를 반환합니다. 카테고리별 최대 1건씩 반환됩니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `limit` | Integer | ❌ | 최대 결과 수 (기본값: 10, 최대: 20) |
+| `category` | String | ❌ | `all \| policy \| market \| development \| law` (기본값: all) |
+| `region` | String | ❌ | 검색 지역명 (기본값: `서울`) |
+
+**Response**
+
+```json
+{
+  "items": [
+    {
+      "newsId": "String",
+      "title": "String",
+      "summary": "String",
+      "source": "String",
+      "url": "String",
+      "publishedAt": "String",
+      "category": "policy | market | development | law",
+      "keywords": ["String"] | null
+    }
+  ]
+}
+```
+
+> 💡 카테고리별 중복 제거 후 카테고리당 1건만 반환됩니다. cursor 기반 페이지네이션은 미지원입니다.
+
 ---
- 
-## 외부 API 연동
- 
-> 모든 외부 API는 백엔드 프록시 처리. 클라이언트에 키 직접 노출 금지.
- 
-| 외부 API | 활용 내부 API |
-|---------|--------------|
-| 국토부 매매 실거래가 | `/analysis/price` `/analysis/price/trend` `/analysis/price/stats` `/map/price-layer` |
-| 국토부 전세/월세 실거래가 | `/analysis/price` `/analysis/price/stats` |
-| 도로명주소 API (행정안전부) | `/regions/search` |
-| 카카오맵 API | `/places/search` `/map/markers` |
-| 네이버 뉴스 API | `/news/highlights` `/analysis/issues` |
- 
+
+## 4. 지도
+
+### GET /map/price-layer
+
+메인화면 지도 탭 버튼에 사용할 가격 레이어 데이터를 반환합니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `regionId` | String | ✅ | 지역 ID |
+| `type` | String | ❌ | `sale \| jeonse \| monthly` (기본값: `sale`) |
+
+**Response**
+
+```json
+{
+  "zones": [
+    {
+      "zoneId": "String",
+      "lat": 0.0,
+      "lng": 0.0,
+      "value": 0.0,
+      "priceGrade": 1,
+      "aptName": "String | null",
+      "aptSeq": "String | null",
+      "kakaoPlaceId": "String | null"
+    }
+  ],
+  "dataBaseDate": "YYYY-MM-DD"
+}
+```
+
+| 필드 | 설명 |
+|------|------|
+| `priceGrade` | 1~5 (1=최저, 5=최고). 전체 데이터 5분위 기준 |
+
+---
+
+### GET /map/markers
+
+주변 인프라(지하철, 학교, 마트, 병원) 마커 데이터를 반환합니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `regionId` | String | ✅ | 지역 ID |
+| `lat` | Float | ✅ | 중심 위도 |
+| `lng` | Float | ✅ | 중심 경도 |
+| `type` | String | ❌ | `apartment \| infra \| all` (기본값: `all`) |
+| `infraRadius` | Integer | ❌ | 검색 반경(m), 기본값: 1000 |
+
+**Response**
+
+```json
+{
+  "markers": [
+    {
+      "markerId": "String",
+      "name": "String",
+      "address": "String",
+      "lat": 0.0,
+      "lng": 0.0,
+      "markerType": "subway | school | mart | hospital | department",
+      "avgPrice": 0 | null,
+      "priceLevel": "low | avg | high | null",
+      "distanceM": 0 | null
+    }
+  ]
+}
+```
+
+> 💡 반경 내 해당 카테고리 시설이 없으면 `"반경 내 {카테고리} 없음"` 플레이스홀더 마커가 반환됩니다.
+
+---
+
+## 5. 가격 분석
+
+### GET /analysis/price
+
+특정 지역의 가격 스냅샷(현재 시세 요약)을 반환합니다.  
+조회 우선순위: `aptSeq` 기반 DB → `regionId` 기반 DB → 국토부 외부 API
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `regionId` | String | ✅ | 지역 ID |
+| `lat` | Float | ✅ | 위도 |
+| `lng` | Float | ✅ | 경도 |
+| `dealYmd` | String | ✅ | 거래 기준 연월 (`YYYYMM`). 외부 API fallback 시 사용 |
+| `dealType` | String | ❌ | `sale \| jeonse \| monthly \| all` (기본값: `all`) |
+| `regionName` | String | ❌ | 아파트명 필터링용 단지명 |
+| `aptSeq` | String | ❌ | 국토부 아파트 코드. 있으면 해당 단지 우선 조회 |
+
+**Response**
+
+```json
+{
+  "avgSalePrice": 0 | null,
+  "avgJeonsePrice": 0 | null,
+  "avgMonthlyRent": 0 | null,
+  "avgMonthlyDeposit": 0 | null,
+  "jeonseRatio": 0.0 | null,
+  "recentTradeCount": 0,
+  "priceStabilityGrade": "stable | normal | volatile",
+  "priceLevel": "low | below_avg | avg | above_avg | high",
+  "dataBaseDate": "YYYY-MM-DD"
+}
+```
+
+---
+
+### GET /analysis/price/trend
+
+특정 지역의 월별 가격 추이를 반환합니다. `aptSeq` 전달 시 아파트 단위 조회를 지원합니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `regionId` | String | ✅ | 지역 ID |
+| `lat` | Float | ✅ | 위도 |
+| `lng` | Float | ✅ | 경도 |
+| `period` | String | ❌ | `1m \| 3m \| 1y` (기본값: `1y`) |
+| `dealType` | String | ❌ | `sale \| jeonse \| monthly \| all` (기본값: `all`) |
+| `regionName` | String | ❌ | 단지명 |
+| `aptSeq` | String | ❌ | 국토부 아파트 코드. 아파트 단위 조회 시 사용 |
+
+**Response**
+
+```json
+{
+  "trend": [
+    {
+      "month": "YYYY-MM",
+      "avgPrice": 0,
+      "avgDeposit": 0 | null,
+      "dealType": "sale | jeonse | monthly",
+      "tradeCount": 0
+    }
+  ],
+  "changeRate1m": 0.0,
+  "changeRate3m": 0.0,
+  "changeRate1y": 0.0 | null,
+  "dataBaseDate": "YYYY-MM-DD"
+}
+```
+
+> 💡 `avgDeposit`은 `dealType=monthly`(월세) 거래일 때만 값이 반환됩니다.  
+> 💡 변동률(`changeRate*`)은 현재 `0.0`으로 반환되며 추후 적용 예정입니다.
+
+---
+
+### GET /analysis/price/stats
+
+특정 지역의 기간별 가격 통계를 반환합니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `regionId` | String | ✅ | 지역 ID |
+| `lat` | Float | ✅ | 위도 |
+| `lng` | Float | ✅ | 경도 |
+| `dealYmd` | String | ✅ | 거래 기준 연월 (`YYYYMM`). 외부 API fallback 시 사용 |
+| `dealType` | String | ❌ | `sale \| jeonse \| monthly \| all` (기본값: `all`) |
+| `period` | String | ❌ | `1m \| 3m \| 1y` (기본값: `1m`) |
+| `regionName` | String | ❌ | 단지명 |
+| `aptSeq` | String | ❌ | 국토부 아파트 코드 |
+
+**Response**
+
+```json
+{
+  "minPrice": 0,
+  "avgPrice": 0,
+  "maxPrice": 0,
+  "totalTradeCount": 0,
+  "recentTradeCount": 0,
+  "tradeSignal": "active | normal | low",
+  "dataBaseDate": "YYYY-MM-DD"
+}
+```
+
+---
+
+## 6. 이슈
+
+### GET /analysis/issues
+
+특정 지역의 뉴스·이슈를 반환합니다. 카테고리 중복 제거 후 최대 5건 반환됩니다.
+
+**Query Parameters**
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|---------|------|------|------|
+| `regionId` | String | ✅ | 지역 ID |
+| `regionName` | String | ✅ | 지역명 (네이버 뉴스 검색 키워드로 사용) |
+| `limit` | Integer | ❌ | 최대 결과 수 (기본값: 20, 실제 최대 5건) |
+
+**Response**
+
+```json
+{
+  "items": [
+    {
+      "issueId": "String",
+      "type": "news | policy | traffic",
+      "title": "String",
+      "summary": "String",
+      "impactType": "neutral",
+      "publishedAt": "String",
+      "url": "String | null"
+    }
+  ]
+}
+```
+
+> 💡 `impactType`은 현재 `neutral`로 고정됩니다. cursor 기반 페이지네이션은 미지원입니다.
+
+---
+
+## 7. 리포트
+
+AI 리포트는 비동기 방식으로 생성됩니다. Polling 권장 간격: 2~3초.
+
+| 단계 | 요청 | 설명 |
+|------|------|------|
+| 1 | `POST /reports` | 생성 요청, `reportId` 반환 |
+| 2 | `GET /reports/{reportId}/status` | 상태 Polling |
+| 3 | `GET /reports/{reportId}` | 완료 후 결과 조회 |
+
+### POST /reports
+
+특정 지역에 대한 AI 분석 리포트 생성을 요청합니다.  
+이미 진행 중인 리포트가 있으면 해당 `reportId`를 그대로 반환합니다.
+
+**Request Body**
+
+```json
+{
+  "regionId": "String",
+  "regionName": "String | null",
+  "lat": 0.0 | null,
+  "lng": 0.0 | null
+}
+```
+
+**Response**
+
+```json
+{
+  "reportId": "String",
+  "status": "pending | processing | completed | failed",
+  "estimatedSeconds": 30,
+  "cachedAt": "ISO8601 | null"
+}
+```
+
+> 💡 `failed` 상태 리포트는 자동 삭제 후 재생성됩니다. `processing` 상태가 10분 초과 시 자동으로 `failed` 처리됩니다.
+
+---
+
+### GET /reports/{reportId}/status
+
+리포트 생성 진행 상태를 확인합니다.
+
+**Path Parameters**
+
+| 파라미터 | 타입 | 설명 |
+|---------|------|------|
+| `reportId` | String | 리포트 ID |
+
+**Response**
+
+```json
+{
+  "reportId": "String",
+  "status": "pending | processing | completed | failed",
+  "progressPct": 0 | null,
+  "completedAt": "ISO8601 | null",
+  "failReason": "String | null"
+}
+```
+
+---
+
+### GET /reports/{reportId}
+
+완성된 리포트 전문을 반환합니다. `status`가 `completed`가 아닌 경우 404를 반환합니다.
+
+**Path Parameters**
+
+| 파라미터 | 타입 | 설명 |
+|---------|------|------|
+| `reportId` | String | 리포트 ID |
+
+**Response**
+
+```json
+{
+  "reportId": "String",
+  "regionId": "String",
+  "summary": "String",
+  "disclaimer": "String",
+  "dataBaseDate": "YYYY-MM-DD",
+  "generatedAt": "ISO8601",
+  "sections": [
+    {
+      "sectionKey": "String",
+      "sectionTitle": "String",
+      "content": "String",
+      "sortOrder": 0
+    }
+  ]
+}
+```
+
+---
+
+## 8. 에러 코드
+
+| HTTP 상태 | 에러 코드 | 설명 |
+|-----------|-----------|------|
+| 400 | `INVALID_PARAMETER` | 요청 파라미터 오류 |
+| 401 | `UNAUTHORIZED` | API Key 인증 실패 |
+| 404 | `NOT_FOUND` | 리소스를 찾을 수 없음 |
+| 422 | `UNPROCESSABLE_ENTITY` | 처리할 수 없는 요청 |
+| 429 | `RATE_LIMIT_EXCEEDED` | 요청 한도 초과 |
+| 500 | `INTERNAL_SERVER_ERROR` | 서버 내부 오류 |
+| 503 | `SERVICE_UNAVAILABLE` | 외부 API (국토부·카카오·네이버) 연동 실패 |
+
+---
+
+## 9. 외부 API 매핑
+
+| 기능 | 외부 API | 사용 엔드포인트 |
+|------|---------|----------------|
+| 지역·아파트 검색 | 카카오 로컬 API (키워드 검색) | `GET /regions/search` |
+| 행정동 좌표 변환 | 카카오 로컬 API (주소 검색) | `GET /regions/search` |
+| 주변 인프라 검색 | 카카오 로컬 API (카테고리 검색) | `GET /map/markers` |
+| 아파트 실거래가 | 국토부 실거래가 API | `GET /analysis/price`, `/trend`, `/stats` |
+| 뉴스 수집 | 네이버 뉴스 API | `GET /news/highlights`, `GET /analysis/issues` |
+
+> 💡 모든 외부 API는 백엔드에서 프록시 처리합니다. 클라이언트에 원본 키가 노출되지 않습니다.
+
+---
+
+*© 2026 HomeLens AI. All rights reserved. 본 문서는 내부 개발용으로 외부 배포를 금합니다.*
