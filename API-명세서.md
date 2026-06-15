@@ -2,7 +2,6 @@
 
 | 항목 | 내용 |
 |------|------|
-| **최종 수정일** | 2026-06-09 |
 | **Base URL** | `https://api.homelens.ai/api/v1` |
 | **인증 방식** | API Key (`X-API-KEY` 헤더) |
 | **Rate Limit** | 분당 5회 / 일 20회 |
