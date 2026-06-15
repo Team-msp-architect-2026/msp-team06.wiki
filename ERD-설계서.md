@@ -1,6 +1,5 @@
 공공데이터·지도·뉴스를 결합한 AI 부동산 정보 플랫폼 **HomeLens AI**의 데이터베이스 구조를 정의한 문서입니다.  
 화면 구성은 [화면 명세서](https://github.com/Team-msp-architect-2026/msp-team06/wiki/%ED%99%94%EB%A9%B4-%EB%AA%85%EC%84%B8%EC%84%9C) · API 상세 명세는 [API 명세서](https://github.com/Team-msp-architect-2026/msp-team06/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) 참고
-> **버전:** v5.0 · **작성일:** 2026-06-08 · **적용 범위:** MVP 1순위 기능 전용 (FR-01~FR-09)
 ---
 
 ## 목차
