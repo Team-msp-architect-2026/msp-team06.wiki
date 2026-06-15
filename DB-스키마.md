@@ -2,8 +2,6 @@
 
 | 항목 | 내용 |
 |------|------|
-| **버전** | v5.0 |
-| **최종 수정일** | 2026-06-08 |
 | **담당** | 데이터 파이프라인 / 데이터 저장 |
 | **기준 브랜치** | `feature/data-pipeline` |
 
@@ -589,9 +587,3 @@ ORDER BY tablename;
 ```
 
 ---
-## 변경 이력
-
-| 버전 | 날짜 | 변경 내용 |
-|------|------|----------|
-| v5.0 | 2026-06-08 | `locations` 테이블에 `apt_seq`, `kakao_place_id` 컬럼 추가; `price_trends` 테이블에 `apt_seq`, `apt_name`, `deposit` 컬럼 추가 및 UNIQUE 제약 변경; `issues.url` NOT NULL 반영; PK 타입 5개 `BIGINT` → `INTEGER` (SERIAL) 수정; 인덱스 2개 추가 (53 → 55개); Alembic 마이그레이션 순서 업데이트 |
-| v4.0 | 2026-04-27 | 최초 작성 |
