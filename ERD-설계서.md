@@ -1,5 +1,5 @@
-공공데이터·지도·뉴스를 결합한 AI 부동산 정보 플랫폼 **HomeLens AI**의 데이터베이스 구조를 정의한 문서입니다.  
-화면 구성은 [화면 명세서](https://github.com/Team-msp-architect-2026/msp-team06/wiki/%ED%99%94%EB%A9%B4-%EB%AA%85%EC%84%B8%EC%84%9C) · API 상세 명세는 [API 명세서](https://github.com/Team-msp-architect-2026/msp-team06/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) 참고
+#### 공공데이터·지도·뉴스를 결합한 AI 부동산 정보 플랫폼 HomeLens AI의 데이터베이스 구조를 정의한 문서입니다.
+#### 화면 구성은 [화면 명세서](https://github.com/Team-msp-architect-2026/msp-team06/wiki/%ED%99%94%EB%A9%B4-%EB%AA%85%EC%84%B8%EC%84%9C) · API 상세 명세는 [API 명세서](https://github.com/Team-msp-architect-2026/msp-team06/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) 참고
 ---
 
 ## 목차
@@ -193,8 +193,6 @@ erDiagram
 | `ref_id`       | VARCHAR(50)   | 원본 `news.id` 참조 (NULL 허용)             |
 | `created_at`   | TIMESTAMP     | 수집 일시                                 |
 
-> v4.0: `type`에서 `development` 제외 (2차 이후 도입)
-
 ---
 
 ### 가격 분석
@@ -240,8 +238,6 @@ erDiagram
 | `apt_name`    | VARCHAR(200)    | 아파트 단지명 (NULL 허용)               |
 | `deposit`     | BIGINT          | 월세 보증금 (원, deal_type = monthly 시에만 유효, NULL 허용) |
 
-> 💡 v5.0: `apt_seq`, `apt_name`, `deposit` 컬럼 추가. 아파트 단위 가격 추이 조회 지원.
-
 #### `price_stats` — 기간별 가격 통계
 
 가격 분석 탭 최저·평균·최고 카드(FR-05).
@@ -285,8 +281,6 @@ erDiagram
 | `created_at`   | TIMESTAMP     | 수집 일시                     |
 | `updated_at`   | TIMESTAMP     | 갱신 일시                     |
 
-> v4.0: `commercial` 마커 타입 제외 (상권 마커 2차 이후)
-
 ---
 
 ### AI 리포트
@@ -311,7 +305,6 @@ erDiagram
 | `created_at`     | TIMESTAMP   | 요청 생성 일시                                             |
 
 > 🔒 동일 `region_id + data_base_date` 리포트 존재 시 `409 REPORT_ALREADY_EXISTS` 반환 (캐시 재사용)  
-> v4.0: `mode`, `deal_type`, `budget`, `industry` 컬럼 제외 (모드선택 2차 이후)
 
 #### `report_sections` — 리포트 4섹션
 
@@ -354,12 +347,3 @@ MVP 1순위에서 제외된 테이블 목록. 기능 확장 시 순차 도입 �
 | 리포트 모드별 항목 | `report_items` (strengths / weaknesses 등)                                                           |
 
 ---
-
-## 6. 변경 이력
-
-| 버전    | 일자         | 주요 변경 내용                                                                                   |
-| ----- | ---------- | ------------------------------------------------------------------------------------------ |
-| v1.0  | 2026-04-22 | 최초 작성                                                                                      |
-| v2.0  | 2026-04-23 | 신규 테이블 6개 추가 (analysis_summaries, price_stats, map_markers 등)                              |
-| v4.0  | 2026-04-27 | MVP 1순위 기준 재편. 상권분석·종합요약·AI질의응답·용어사전·정책 관련 테이블 제외. 가격분석·뉴스/이슈·AI리포트·지도시각화 테이블만 유지.       |
-| v5.0  | 2026-06-08 | `locations`에 `apt_seq`, `kakao_place_id` 추가. `price_trends`에 `apt_seq`, `apt_name`, `deposit` 추가. `issues.url` NOT NULL 수정. id 컬럼 타입 INTEGER (SERIAL)로 정정. 설계 원칙에 apt_seq 연계 및 kakao_place_id 역할 구분 추가. |
