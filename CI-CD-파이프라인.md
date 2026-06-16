@@ -48,7 +48,7 @@ HomeLens AI는 **GitHub Actions** 기반의 CI/CD 파이프라인을 운영합�
   └─ [9] Alembic DB 마이그레이션 실행
         └─ kubectl exec → FastAPI pod에서 alembic upgrade heads
 ```
-<img width="1000" alt="ci_cd-페이지-9" src="https://github.com/user-attachments/assets/92981075-46ee-4ea5-b48f-d122824d4fa7" />
+<img width="900" alt="ci_cd 수정 drawio" src="https://github.com/user-attachments/assets/d811dbd1-85c7-4f18-8c14-4689626ddfea" />
 
 ### GitOps 상세
 
