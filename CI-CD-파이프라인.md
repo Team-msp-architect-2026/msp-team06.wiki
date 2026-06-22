@@ -127,7 +127,7 @@ alembic upgrade heads
 | `deploy-backend.yml` | 정적 키 (AWS_ACCESS_KEY_ID) | GitHub Secrets 저장 |
 | `data-pipeline.yml` | OIDC (role-to-assume) | 키 없이 IAM Role 직접 assume |
 
-> 💡 **OIDC가 더 안전합니다.** 장기 자격증명(정적 키) 대신 단기 토큰을 발급받아 사용합니다. 백엔드 워크플로우도 추후 OIDC로 전환을 권장합니다.
+> 💡 OIDC가 더 안전하기 때문에 장기 자격증명(정적 키) 대신 단기 토큰을 발급받아 사용합니다.
 
 ---
 
