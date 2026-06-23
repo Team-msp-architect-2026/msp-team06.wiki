@@ -1,6 +1,6 @@
 # AWS 인프라 비용 (HomeLens)
 > 기준: 2026년 6월 | 리전: EU (Paris, eu-west-3) | AWS 요금 계산기 기준 (세금 미포함)  
-> 계산기 URL: https://calculator.aws/#/estimate?id=33a0939f5420b0719d6fe8b0f38a5c5adb3b4690
+> 계산기 URL: https://calculator.aws/#/estimate?id=e4b55fccb930f5cd01648e7b7c0a62db9ec7dd5d
 
 ## 월간 비용 요약
 
