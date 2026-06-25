@@ -1,6 +1,7 @@
 # 🤖 AI 리포트
 
 HomeLens AI의 AI 리포트 생성 흐름 및 구조를 정의한 문서입니다.
+[동/단지 단위 결과화면 → `AI 리포트` 탭](https://app.notion.com/p/AI-37bd74b1dc488079ac29f97291aee732?source=copy_link)
 
 ---
 
